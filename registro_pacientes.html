@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes - Hospital General del Norte</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #e2f5f4; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        .header-bg { background-color: #ffffff; text-align: center; padding: 15px 0 5px 0; }
+        .header-title { font-size: 28px; font-weight: bold; color: #000000; margin: 0; }
+        .navbar { background-color: #00b8b8; display: flex; justify-content: center; gap: 30px; padding: 12px 0; }
+        .navbar a { color: white; text-decoration: none; font-weight: bold; font-size: 16px; }
+        .navbar a:hover { text-decoration: underline; }
+       
+        .workspace-container { display: flex; max-width: 1400px; width: 95%; margin: 25px auto; gap: 25px; flex-grow: 1; }
+        .mitad-izquierda { flex: 1; background-color: #ffffff; border-radius: 20px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+       
+        .btn-volver { align-self: flex-start; background-color: #008888; color: white; text-decoration: none; padding: 8px 16px; font-size: 13px; font-weight: bold; border-radius: 8px; margin-bottom: 15px; transition: background 0.2s; }
+        .btn-volver:hover { background-color: #006666; }
+
+        .titulo-formulario { font-size: 22px; font-weight: bold; color: #00b8b8; margin-bottom: 20px; border-bottom: 2px solid #e0ffff; padding-bottom: 10px; }
+       
+        .form-group { margin-bottom: 14px; text-align: left; }
+        .form-group label { display: block; font-weight: bold; color: #333; margin-bottom: 5px; font-size: 14px; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+
+        .bloque-acciones { margin-top: auto; padding-top: 20px; display: flex; gap: 15px; }
+        .btn-accion { flex: 1; padding: 12px; font-size: 14px; font-weight: bold; color: white; border: none; border-radius: 10px; cursor: pointer; }
+        .btn-agregar { background-color: #4caf50; }
+        .btn-modificar { background-color: #ffb300; color: #212121; }
+        .btn-eliminar-accion { background-color: #f44336; }
+
+        .mitad-derecha { flex: 1; background-color: #e0ffff; border-radius: 20px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .titulo-vista { color: #00b8b8; font-size: 30px; font-weight: bold; margin: 0; }
+        .subtitulo-vista { color: #008888; font-size: 12px; font-weight: bold; letter-spacing: 1px; margin-top: 5px; margin-bottom: 30px; text-transform: uppercase; }
+        .estado-vacio { text-align: center; color: #888; font-style: italic; border: 2px dashed #00b8b8; padding: 35px; border-radius: 15px; background-color: rgba(255, 255, 255, 0.5); }
+       
+        .footer { background-color: #00b8b8; color: white; text-align: center; padding: 15px 0; font-size: 14px; line-height: 1.5; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <div class="header-bg"><h1 class="header-title">HOSPITAL GENERAL DEL NORTE</h1></div>
+    <div class="navbar">
+        <a href="agregar_pacientes.html" style="text-decoration: underline;">Pacientes</a>
+        <a href="agregar_medicos.html">Médicos</a>
+        <a href="agregar_departamentos.html">Departamentos</a>
+        <a href="agregar_habitaciones.html">Habitaciones</a>
+        <a href="agregar_citas.html">Citas</a>
+    </div>
+
+    <div class="workspace-container">
+        <div class="mitad-izquierda">
+            <a href="index.html" class="btn-volver">⬅ Volver al Menú</a>
+
+            <div class="titulo-formulario">Pacientes</div>
+            <div class="form-group"><label>ID Paciente:</label><input type="text" placeholder="Ej. PAC001"></div>
+            <div class="form-group"><label>Nombre Completo:</label><input type="text" placeholder="Nombre y apellidos"></div>
+            <div class="form-group"><label>Edad:</label><input type="text" placeholder="Ej. 35 años"></div>
+            <div class="form-group"><label>Fecha de Nacimiento:</label><input type="text" placeholder="DD-MM-AAAA"></div>
+            <div class="form-group">
+                <label>Género:</label>
+                <select>
+                    <option>Femenino</option>
+                    <option>Masculino</option>
+                    <option>Otro</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Teléfono:</label><input type="text" placeholder="Ej. 6561234567"></div>
+            <div class="form-group"><label>Dirección:</label><input type="text" placeholder="Calle, número, colonia"></div>
+            <div class="form-group"><label>Tipo de Sangre:</label><input type="text" placeholder="Ej. O Positivo"></div>
+            <div class="form-group"><label>Alergias:</label><input type="text" placeholder="Ej. Penicilina / Ninguna"></div>
+           
+            <div class="bloque-acciones">
+                <button class="btn-accion btn-agregar">Agregar</button>
+                <button class="btn-accion btn-modificar">Modificar</button>
+                <button class="btn-accion btn-eliminar-accion">Eliminar</button>
+            </div>
+        </div>
+
+        <div class="mitad-derecha">
+            <div class="titulo-vista">Registro de Pacientes</div>
+            <div class="subtitulo-vista">SISTEMA DE GESTIÓN HOSPITALARIA</div>
+            <div class="estado-vacio">
+                <p style="font-weight: bold; color: #00b8b8;">[ Colección Vacía ]</p>
+                <p>No hay pacientes registrados actualmente.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">Alumno: Mayrim Kassandra Trevino Fierro<br>No. Control: 24308051281102 | Semestre: 4° | Grupo: 4J | Especialidad: Programación</div>
+</body>
+</html>
